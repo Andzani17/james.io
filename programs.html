@@ -1,0 +1,112 @@
+<!-- programs.html (Programs Page) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>James Mayinga Foundation - Programs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .programs-section .gallery-slides {
+            position: relative;
+            height: 300px; /* Fixed height for gallery slides */
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .programs-section .gallery-slides .slides {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .programs-section .gallery-slides .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .programs-section .gallery-slides .slide.active {
+            opacity: 1;
+        }
+        .programs-section .gallery-slides img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <!-- Placeholder for logo image on top left -->
+        <img src="images/logoj.PNG" alt="James Mayinga Foundation Logo" class="logo">
+        <nav>
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="programs.html"><i class="fas fa-handshake"></i> Programs</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+        </nav>
+    </header>
+    <section class="programs-section">
+        <h1>Our Programs and Initiatives</h1>
+        <div class="program-item">
+            <i class="fas fa-trophy"></i>
+            <h2>Flagship Initiative: The James Mayinga U/19 Cup – 2024 Edition</h2>
+            <p>Brings together male and female football and netball teams, uniting communities. Broadcast live on SuperSport in 2024, showcasing rural talent. Players scouted for professional teams. 10% of prizes reinvested in local projects.</p>
+        </div>
+        <div class="program-item">
+            <i class="fas fa-leaf"></i>
+            <h2>Conservation Through Sport</h2>
+            <p>In collaboration with GKEPF and SANPARKS: “Uniting Conservation with Communities Through Sport.” Raises environmental awareness among rural youth via sports and education.</p>
+        </div>
+        <div class="partners">
+            <h2>Our Partners</h2>
+            <ul>
+                <li><i class="fas fa-handshake"></i> Greater Kruger Environmental Protection Foundation (GKEPF)</li>
+                <li><i class="fas fa-handshake"></i> South African National Parks (SANPARKS)</li>
+            </ul>
+        </div>
+        <div class="gallery-slides">
+            <div class="slides">
+                <div class="slide active"><img src="images/slid.jpg" alt="Program Image 1"></div>
+                <div class="slide"><img src="images/slid2.jpg" alt="Program Image 2"></div>
+                <div class="slide"><img src="images/suki.jpg" alt="Program Image 3"></div>
+                <div class="slide"><img src="images/grounds.jpg" alt="Program Image 4"></div>
+                <div class="slide"><img src="images/jim2022.jpg" alt="Program Image 5"></div>
+                <div class="slide"><img src="images/jimi2022.jpg" alt="Program Image 6"></div>
+                <div class="slide"><img src="images/before.jpg" alt="Program Image 7"></div>
+                <div class="slide"><img src="images/gallery/program8.jpg" alt="Program Image 8"></div>
+                <div class="slide"><img src="images/gallery/program9.jpg" alt="Program Image 9"></div>
+                <div class="slide"><img src="images/gallery/program10.jpg" alt="Program Image 10"></div>
+                <div class="slide"><img src="images/gallery/program11.jpg" alt="Program Image 11"></div>
+                <div class="slide"><img src="images/gallery/program12.jpg" alt="Program Image 12"></div>
+                <div class="slide"><img src="images/gallery/program13.jpg" alt="Program Image 13"></div>
+                <div class="slide"><img src="images/gallery/program14.jpg" alt="Program Image 14"></div>
+                <div class="slide"><img src="images/gallery/program15.jpg" alt="Program Image 15"></div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        &copy; 2025 James Mayinga Foundation. All rights reserved.
+    </footer>
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.gallery-slides .slide');
+
+        function showSlides() {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slideIndex = (slideIndex + 1) % slides.length;
+            slides[slideIndex].classList.add('active');
+        }
+
+        setInterval(showSlides, 5000); // Change slide every 5 seconds
+        showSlides(); // Initial call
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

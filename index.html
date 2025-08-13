@@ -1,0 +1,224 @@
+<!-- index.html (Home Page) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>James Mayinga Foundation - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero {
+            position: relative;
+            height: 600px; /* Increased height for larger background */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #FFFFFF;
+        }
+        .hero .slides {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .hero .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .hero .slide.active {
+            opacity: 1;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* Overlay for readability */
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+        .gallery-slides {
+            position: relative;
+            height: 300px; /* Fixed height for gallery slides */
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .gallery-slides .slides {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .gallery-slides .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .gallery-slides .slide.active {
+            opacity: 1;
+        }
+        .gallery-slides img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <!-- Placeholder for logo image on top left -->
+        <img src="images/logoj.PNG" alt="James Mayinga Foundation Logo" class="logo">
+        <nav>
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="programs.html"><i class="fas fa-handshake"></i> Programs</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <div class="slides">
+            <div class="slide active" style="background-image: url('images/james.jpg');"></div>
+            <div class="slide" style="background-image: url('images/slid.jpg');"></div>
+            <div class="slide" style="background-image: url('images/slid2.jpg');"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Make A Difference</h1>
+            <p>The James Mayinga Foundation (JMF) is a South African non-profit organization rooted in Bushbuckridge, Mpumalanga, uplifting underprivileged youth, women, and communities through education, community development, and sport-driven initiatives.</p>
+            <button onclick="scrollToGallery()">Explore Our Impact</button>
+        </div>
+    </section>
+    <section class="introduction">
+        <h2>Unlocking Potential</h2>
+        <p>Established in 2007, inspired by our founder’s belief: “Inside every self-made man is a poor kid who followed his dreams.”</p>
+        <div class="founder-info">
+            <i class="fas fa-futbol"></i>
+            <p>James Mayinga, former professional footballer for clubs like Mamelodi Sundowns, now a life coach and SuperSport analyst.</p>
+        </div>
+    </section>
+    <section class="about-summary">
+        <h2>About Us</h2>
+        <p>Established in 2007, JMF is inspired by our founder’s powerful belief: “Inside every self-made man is a poor kid who followed his dreams.” This vision guides our work in unlocking potential and nurturing rural youth.</p>
+        <div class="mission-vision">
+            <div class="mission">
+                <i class="fas fa-bullseye"></i>
+                <h3>Mission</h3>
+                <p>To Make A Difference by unlocking human potential, building resilient communities, and creating pathways to success through education, development, and sport. We motivate, oversee, and allocate private assistance to foster excellence in underprivileged communities.</p>
+            </div>
+            <div class="vision">
+                <i class="fas fa-eye"></i>
+                <h3>Vision</h3>
+                <p>To build a future where every child from Bushbuckridge and beyond can believe in their dreams and access the tools to achieve them. Ploughing a seed of hope where dreams once seemed far-fetched.</p>
+            </div>
+        </div>
+        <div class="key-focus">
+            <h3>Key Focus Areas</h3>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Education Empowerment</li>
+                <li><i class="fas fa-users"></i> Community Development</li>
+                <li><i class="fas fa-running"></i> Sport for Impact</li>
+            </ul>
+        </div>
+    </section>
+    <section class="programs-summary">
+        <h2>Our Programs</h2>
+        <div class="program-item">
+            <i class="fas fa-trophy"></i>
+            <h3>James Mayinga U/19 Cup</h3>
+            <p>Flagship youth tournament uniting football and netball teams, broadcast on SuperSport in 2024.</p>
+        </div>
+        <div class="program-item">
+            <i class="fas fa-leaf"></i>
+            <h3>Conservation Through Sport</h3>
+            <p>Collaboration with GKEPF and SANPARKS to raise environmental awareness via sports.</p>
+        </div>
+        <div class="partners">
+            <h3>Partners</h3>
+            <ul>
+                <li><i class="fas fa-handshake"></i> GKEPF</li>
+                <li><i class="fas fa-handshake"></i> SANPARKS</li>
+            </ul>
+        </div>
+        <div class="gallery-slides" id="gallery">
+            <div class="slides">
+                <div class="slide active"><img src="images/jim2022.jpg" alt="Gallery Image 1"></div>
+                <div class="slide"><img src="images/jimi2022.jpg" alt="Gallery Image 2"></div>
+                <div class="slide"><img src="images/grounds.jpg" alt="Gallery Image 3"></div>
+                <div class="slide"><img src="images/2023jim.jpg" alt="Gallery Image 4"></div>
+                <div class="slide"><img src="images/suki.jpg" alt="Gallery Image 5"></div>
+                <div class="slide"><img src="images/before.jpg" alt="Gallery Image 6"></div>
+                <div class="slide"><img src="images/slid2.jpg" alt="Gallery Image 7"></div>
+                <div class="slide"><img src="images/slid.jpg" alt="Gallery Image 8"></div>
+                <div class="slide"><img src="images/gallery/placeholder9.jpg" alt="Gallery Image 9"></div>
+                <div class="slide"><img src="images/gallery/placeholder10.jpg" alt="Gallery Image 10"></div>
+                <div class="slide"><img src="images/gallery/placeholder11.jpg" alt="Gallery Image 11"></div>
+                <div class="slide"><img src="images/gallery/placeholder12.jpg" alt="Gallery Image 12"></div>
+                <div class="slide"><img src="images/gallery/placeholder13.jpg" alt="Gallery Image 13"></div>
+                <div class="slide"><img src="images/gallery/placeholder14.jpg" alt="Gallery Image 14"></div>
+                <div class="slide"><img src="images/gallery/placeholder15.jpg" alt="Gallery Image 15"></div>
+            </div>
+        </div>
+    </section>
+    <section class="contact-summary">
+        <h2>Contact Us</h2>
+        <p>Partner with us: donor, volunteer, sponsor.</p>
+        <div class="contact-details">
+            <p><i class="fas fa-envelope"></i> info@jamesmayingafoundation.co.za</p>
+            <p><i class="fab fa-instagram"></i> @jamesmayingafoundation</p>
+            <p><i class="fab fa-facebook"></i> James Mayinga Foundation</p>
+            <p><i class="fab fa-twitter"></i> @JamesMayinga</p>
+            <p><i class="fas fa-phone"></i> 078 226 2544</p>
+        </div>
+    </section>
+    <section class="cta">
+        <h2>Join Us in Making A Difference</h2>
+        <button onclick="donateNow()">Donate Now <i class="fas fa-heart"></i></button>
+    </section>
+    <footer>
+        &copy; 2025 James Mayinga Foundation. All rights reserved.
+    </footer>
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const heroSlides = document.querySelectorAll('.hero .slide');
+        const gallerySlides = document.querySelectorAll('.gallery-slides .slide');
+
+        function showSlides() {
+            // Hero background slides
+            heroSlides.forEach(slide => slide.classList.remove('active'));
+            slideIndex = (slideIndex + 1) % heroSlides.length;
+            heroSlides[slideIndex].classList.add('active');
+
+            // Gallery slides
+            gallerySlides.forEach(slide => slide.classList.remove('active'));
+            const galleryIndex = slideIndex % gallerySlides.length;
+            gallerySlides[galleryIndex].classList.add('active');
+        }
+
+        setInterval(showSlides, 5000); // Change slide every 5 seconds
+        showSlides(); // Initial call
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
